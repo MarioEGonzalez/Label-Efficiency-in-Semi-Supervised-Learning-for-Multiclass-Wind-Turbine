@@ -1,0 +1,138 @@
+[
+  {
+    "script": "01_consolidar_originales_npz.py",
+    "source_file": "01_consolidar_originales_npz.py",
+    "role": "preprocessing",
+    "description": "Consolidate original experimental acquisitions into NPZ.",
+    "sha256_source": "349c5790d1999f9b8f1d7b3875c09c7f0053f13c04618901a7263596497341c6",
+    "sha256_portable": "b11b15930c92c37e7d7f6c4f2ac209d5b927454f1ba95fed9a6c3cd1955303c0"
+  },
+  {
+    "script": "02_generar_ventanas.py",
+    "source_file": "02_generar_ventanas.py",
+    "role": "preprocessing",
+    "description": "Segment each acquisition into 32 non-overlapping windows.",
+    "sha256_source": "a7c86d50df813ba0e01d278bf0da12cddb228fe60a8964f1928afff834e9cff2",
+    "sha256_portable": "d81e09081dbcbb075bbf2e660260fa2d2a7ba7f88a389c25b8f075893a0d6631"
+  },
+  {
+    "script": "03_extraer_welch_psd.py",
+    "source_file": "03_extraer_welch_psd.py",
+    "role": "preprocessing",
+    "description": "Extract Welch spectral features from vibration windows.",
+    "sha256_source": "8631a44bb8dd2330bebb64957c93f125bbe804a5738d7a9bcf055f740ef068a5",
+    "sha256_portable": "606586c8d007092860b9e0fd8088e09c4b148706ac2359bda4bc724bc637d499"
+  },
+  {
+    "script": "07_generar_particiones.py",
+    "source_file": "07_generar_particiones.py",
+    "role": "preprocessing",
+    "description": "Generate acquisition-grouped data partitions.",
+    "sha256_source": "c4b8b90933e9c0088774beca9837ce5612773c530a1dcf538e6214da94d1d3d1",
+    "sha256_portable": "fc7b3a5165f83b83c8013d0b1156e6e1eec285a08fa73b786d59a46346dcd23d"
+  },
+  {
+    "script": "08_seleccion_topk_escalado.py",
+    "source_file": "08_seleccion_topk_escalado.py",
+    "role": "preprocessing",
+    "description": "Select ANOVA-ranked features and apply leakage-safe scaling.",
+    "sha256_source": "42bfa9a457631295975668f12f758f8fbd2d5a1edf9851390cf4f89e76f2319f",
+    "sha256_portable": "994ebdcfcf687995d289170985a7d98bdbbb78482c65a42d22fa4776f70e8ec3"
+  },
+  {
+    "script": "13_experimento_eficiencia_etiquetas.py",
+    "source_file": "13_experimento_eficiencia_etiquetas.py",
+    "role": "historical",
+    "description": "Evaluate supervised and semi-supervised learning with limited labels.",
+    "sha256_source": "646f48cb4fa67126008941a47957ed92d48965a23b7549f4ce93122987e12d8c",
+    "sha256_portable": "1a591d7531720b79911a86b8e31e153d0162095b0309379b3eb7f53bb5825250"
+  },
+  {
+    "script": "14_ampliacion_clasificadores.py",
+    "source_file": "14_ampliacion_clasificadores.py",
+    "role": "historical",
+    "description": "Evaluate additional classifiers and supervised controls.",
+    "sha256_source": "91c6208c67468845138f14ea02141e5b1298897305a0c98ab467e6e8ea1aaac7",
+    "sha256_portable": "95140b2e4fabd4ed9058b9352c3284eb1636cbfbf8d66cafe1b0ac6bd4bdb456"
+  },
+  {
+    "script": "15_robustez_multisemilla.py",
+    "source_file": "15_robustez_multisemilla.py",
+    "role": "primary",
+    "description": "Run the primary five-seed, five-fold evaluation.",
+    "sha256_source": "7f98c86b0af834cf0f99a29dc489f4f91e03c52e508c9ea553559bcf98452158",
+    "sha256_portable": "588450df73598cb63b9c2fae2e3716a30cbd8047a9e9cf31047328e5fa676115"
+  },
+  {
+    "script": "16_comparacion_ssl_equitativa.py",
+    "source_file": "16_comparacion_ssl_equitativa.py",
+    "role": "primary",
+    "description": "Compare SSL committees against matched supervised controls.",
+    "sha256_source": "2a492ff38dea67c62fc606964d8f62ccadfc7b91cb82caac6f46e910e58a7cba",
+    "sha256_portable": "4c6932dc21ea6e5e09c44ad97e6850b0a4c2ccbd29d381f2fd92ed64a68804e6"
+  },
+  {
+    "script": "17_auditoria_final_articulo.py",
+    "source_file": "17_auditoria_final_articulo.py",
+    "role": "audit",
+    "description": "Audit predictions, metrics, and paired model comparisons.",
+    "sha256_source": "d8bed58fe85f69b9626f317d684ea2052feed31dca82d831d9061c577dac6676",
+    "sha256_portable": "cf0339ccf6cbf8937730c0907951716f805d109af571920c7426fce13d651c6b"
+  },
+  {
+    "script": "18_sensibilidad_representaciones.py",
+    "source_file": "18_sensibilidad_representaciones.py",
+    "role": "supplementary",
+    "description": "Compare FFT, STFT, and Welch feature representations.",
+    "sha256_source": "2ac8a6b1b1c50f9a8d08bdb664cffcc42bfd630be569afe0a71153334d174f7b",
+    "sha256_portable": "8d2d95f05a13312b1ea146e97457b179f2f7575c04676c59c818eaf4eec8b30a"
+  },
+  {
+    "script": "19_figuras_resultados_ieee.py",
+    "source_file": "19_figuras_resultados_ieee_PASTELES.py",
+    "role": "visualization",
+    "description": "Generate manuscript tables and result figures.",
+    "sha256_source": "a17f39add60c39e1ba62f05929b90d8e310ade6cc4507c30e7315027f6a092f6",
+    "sha256_portable": "6f3b6642a901d70be0b0cd491dc611563a346fcbcadc0fa9bb623b54655a8e85"
+  },
+  {
+    "script": "20_auditoria_co_supervised.py",
+    "source_file": "20_auditoria_co_supervised.py",
+    "role": "audit",
+    "description": "Audit the agreement between Co-Supervised and SVM-RBF.",
+    "sha256_source": "834da7dba69edc3476a734a924b344d3281a9642a9fe458b63e5fa90c6ad4676",
+    "sha256_portable": "c2805d9e2931d9ef47c9447658b11eee14faa1d141ef9c64e713240645bf15f5"
+  },
+  {
+    "script": "20_presupuesto_total_equivalente.py",
+    "source_file": "20_presupuesto_total_equivalente_rutas_verificadas.py",
+    "role": "supplementary",
+    "description": "Compare matched total annotation budgets of 25, 29, and 33.",
+    "sha256_source": "b4abf792d1aa329d45cb7a1581a2419b7972423cceae46974d28c5b01d662d80",
+    "sha256_portable": "ec472ec7d164f35722434240c186a85b239b8212b4c50d4e7deff2406bcca67d"
+  },
+  {
+    "script": "21_sensibilidad_etiquetas_sanas_fallas.py",
+    "source_file": "21_sensibilidad_etiquetas_sanas_fallas.py",
+    "role": "supplementary",
+    "description": "Evaluate healthy-versus-fault label allocation.",
+    "sha256_source": "a26c4b7348ba53deda88d2bcb49087737cd266a0b2ca4f480225afed130e6917",
+    "sha256_portable": "48a53495f50b0dc6eee15fc4961db2a39a1ac83ca05896b9c973e6b7444368e8"
+  },
+  {
+    "script": "22_auditoria_pseudoetiquetas.py",
+    "source_file": "22_auditoria_pseudoetiquetas.py",
+    "role": "audit",
+    "description": "Audit pseudo-label acceptance and correctness.",
+    "sha256_source": "55cc1571126564b0885314090ba26fd48f680b741a69307b8c918ab9f72089e8",
+    "sha256_portable": "70f5c5759097bf31a73ab95c10293fe37b992476586fecf350a861e37242c89f"
+  },
+  {
+    "script": "23_composicion_conjunto_no_etiquetado_corregido.py",
+    "source_file": "23_composicion_conjunto_no_etiquetado_corregido.py",
+    "role": "supplementary",
+    "description": "Evaluate sensitivity to unlabeled-pool composition.",
+    "sha256_source": "60e4845ab2feb68d92c957f629049864a702d851599a064c5f0fdda84c46db8e",
+    "sha256_portable": "050eacc1a59b9f81ce8c85858691a253f8be60281c7ba2e778738a3f10e15128"
+  }
+]
